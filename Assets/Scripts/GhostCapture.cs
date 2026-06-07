@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;   
 
@@ -5,11 +6,13 @@ public class GhostCapture : MonoBehaviour
 {
 
     CircleCollider2D Col;
-
-    public float Timer = 1;
-    public GameManager GM;
-
     Vector2 MousePos;
+    public GameManager GM;
+    public GameObject Backpack;
+    
+
+    public float Timer = 2;
+    
 
     void Start()
     {
@@ -25,7 +28,7 @@ public class GhostCapture : MonoBehaviour
 
     void MouseOn()
     {
-        if (Col.OverlapPoint(MousePos) && Input.GetMouseButton(0))
+        if (Col.OverlapPoint(MousePos) && Input.GetMouseButton(0) && GM.GhostsCaptured < GM.BackpackSize)
         {
             Timer -= Time.deltaTime;
             if (Timer <= 0)
@@ -35,10 +38,21 @@ public class GhostCapture : MonoBehaviour
             }
         }
 
+        if (Col.OverlapPoint(MousePos) && Input.GetMouseButton(0) && GM.GhostsCaptured >= GM.BackpackSize)
+        {
+            Backpack.SetActive(true);
+            Invoke("HideBackpack", 2f);
+        }
+
         else
         {
-            Timer = 1;
+            Timer = 2;
         }
+    }
+
+    void HideBackpack()
+    {
+        Backpack.SetActive(false);
     }
 
 }

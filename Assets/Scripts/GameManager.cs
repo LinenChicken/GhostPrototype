@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public int Gold;
     public int GhostsCaptured; 
     public int GhostsProcessed;
+    public int BackpackSize = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

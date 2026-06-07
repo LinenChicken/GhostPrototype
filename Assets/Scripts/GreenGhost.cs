@@ -60,5 +60,9 @@ public class GreenGhost : MonoBehaviour
     {
         Fugindo = true;
     }
+    public void NoRun()
+    {
+        Fugindo = false;
+    }
 
 }

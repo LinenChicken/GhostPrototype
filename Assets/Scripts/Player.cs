@@ -5,7 +5,7 @@ public class Player : MonoBehaviour
 {
     Rigidbody2D Rig;
     BoxCollider2D Col;
-    public float Speed = 6;
+    public float Speed = 4;
     public float JumpForce = 8; 
 
     bool IsJump;
